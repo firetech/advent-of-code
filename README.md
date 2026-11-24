@@ -7,7 +7,7 @@ Links to the initial versions (i.e. the versions used to generate the submitted 
 ====
 [Day 1](https://github.com/firetech/advent-of-code/commit/0b53bbe67106dec706094b384ed0402471bdcb8b)  
 [Day 2](https://github.com/firetech/advent-of-code/commit/3e1dfcdba78774f383bf8ad4f137b9010caa6173)  
-Day 3 [part 1](https://github.com/firetech/advent-of-code/commit/a07cf1fcea1735d10e57dff2e72d3a0acc0a611b), [part 2](https://github.com/ firetech/advent-of-code/commit/f7f286d128514b24ad945e2c5ac2be53ad4742e5) (Note: both commits mistakenly say "2025/02" instead of "2025/03". I blame sleep deprivation.)  
+Day 3 [part 1](https://github.com/firetech/advent-of-code/commit/a07cf1fcea1735d10e57dff2e72d3a0acc0a611b), [part 2](https://github.com/firetech/advent-of-code/commit/f7f286d128514b24ad945e2c5ac2be53ad4742e5) (Note: both commits mistakenly say "2025/02" instead of "2025/03". I blame sleep deprivation.)
 [Day 4](https://github.com/firetech/advent-of-code/commit/016ff98acd215f53f8b434fe6c97460ce272d876)  
 [Day 5](https://github.com/firetech/advent-of-code/commit/338d86b0625e2d323c19c0883499b002b41b84fa)  
 Day 6 [part 1](https://github.com/firetech/advent-of-code/commit/3e7bc8daca7739271758b3239263d204482231a1) [part 2](https://github.com/firetech/advent-of-code/commit/faa99351d16c599e8bfc4817e764ee6ad48747a1)  
