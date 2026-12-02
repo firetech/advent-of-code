@@ -4,7 +4,7 @@ input = ARGV[0] || AOC.input_file()
 #file= 'example1'
 #file= 'example2'
 
-CYCLE = 'roygbv'.chars
+CYCLE = 'roygbv'.each_char.with_index.to_h
 
 if File.file?(input)
   input = File.read(input).rstrip
@@ -15,12 +15,12 @@ def distance(from, to)
   if to == from
     return CYCLE.length
   end
-  return (CYCLE.index(to) - CYCLE.index(from)) % (CYCLE.length)
+  return (CYCLE[to] - CYCLE[from]) % (CYCLE.length)
 end
 
 # Part 1
 @steps1 = 0
-current = CYCLE.first
+current = CYCLE.keys.first
 @instructions.each do |instruction|
   @steps1 += distance(current, instruction)
   current = instruction
@@ -32,7 +32,7 @@ puts "Steps to follow instructions: #{@steps1}"
 @instructions.each do |instruction|
   @instr_count[instruction] += 1
 end
-current = CYCLE.first
+current = CYCLE.keys.first
 @steps2 = 0
 until @instr_count.empty?
   max_dist = 0
