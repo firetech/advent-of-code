@@ -1,12 +1,15 @@
 require_relative '../../lib/aoc'
 
-file = ARGV[0] || AOC.input_file()
+input = ARGV[0] || AOC.input_file()
 #file= 'example1'
 #file= 'example2'
 
-CYCLE = [ 'r', 'o', 'y', 'g', 'b', 'v']
+CYCLE = 'roygbv'.chars
 
-@instructions = File.read(file).rstrip.chars
+if File.file?(input)
+  input = File.read(input).rstrip
+end
+@instructions = input.chars
 
 def distance(from, to)
   if to == from
