@@ -8,15 +8,18 @@ CYCLE = [ 'r', 'o', 'y', 'g', 'b', 'v']
 
 @instructions = File.read(file).rstrip.chars
 
+def distance(from, to)
+  if to == from
+    return CYCLE.length
+  end
+  return (CYCLE.index(to) - CYCLE.index(from)) % (CYCLE.length)
+end
+
 # Part 1
 @steps1 = 0
 current = CYCLE.first
 @instructions.each do |instruction|
-  to_next = (CYCLE.index(instruction) - CYCLE.index(current)) % (CYCLE.length)
-  if to_next == 0
-    to_next = CYCLE.length
-  end
-  @steps1 += to_next
+  @steps1 += distance(current, instruction)
   current = instruction
 end
 puts "Steps to follow instructions: #{@steps1}"
@@ -31,21 +34,17 @@ current = CYCLE.first
 until @instr_count.empty?
   max_dist = 0
   next_color = nil
+  next_count = nil
   @instr_count.each do |color, count|
-    dist = (CYCLE.index(color) - CYCLE.index(current)) % (CYCLE.length)
-    if dist == 0
-      dist = CYCLE.length
-    end
+    dist = distance(current, color)
     if dist > max_dist
       max_dist = dist
       next_color = color
+      next_count = count
     end
   end
-  @steps2 += max_dist
+  @steps2 += max_dist + (next_count - 1) * CYCLE.length
+  @instr_count.delete(next_color)
   current = next_color
-  @instr_count[next_color] -= 1
-  if @instr_count[next_color] == 0
-    @instr_count.delete(next_color)
-  end
 end
 puts "Steps to follow instructions in optimal order: #{@steps2}"
