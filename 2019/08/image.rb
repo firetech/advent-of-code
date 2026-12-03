@@ -10,7 +10,7 @@ layers = input.each_slice(WIDTH*HEIGHT).to_a
 counts = layers.map do |l|
   [l.count(0), l.count(1)*l.count(2)]
 end
-zeroes, others = counts.min_by { |zeroes, others| zeroes }
+_zeroes, others = counts.min_by { |zeroes, others| zeroes }
 puts "count(1)*count(2) = #{others}"
 
 # part 2

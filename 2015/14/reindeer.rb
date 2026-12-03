@@ -33,7 +33,7 @@ def find_winner(target)
     end
     [name, distance]
   end.sort_by { |name, distance| distance }.reverse
-  winner, winner_pos = distances.first
+  _winner, winner_pos = distances.first
   return distances.select { |name, distance| distance == winner_pos }
 end
 

@@ -14,7 +14,7 @@ def move_tail(head_pos, tail_pos)
     else
       # ...diagonally
       possible = []
-      positions = [[-1, -1], [-1, 1], [1, 1], [1, -1]].map do |delta|
+      [[-1, -1], [-1, 1], [1, 1], [1, -1]].each do |delta|
         pos = tail_pos.zip(delta).map { |t, d| t + d }
         possible << pos if head_pos.zip(pos).all? { |h, p| (h - p).abs <= 1}
       end

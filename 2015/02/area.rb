@@ -18,7 +18,7 @@ puts "#{areas.sum} sqft of paper"
 # Part 2
 lengths = input.map do |l, w, h|
   smallest = [l, w, h].min(2)
-  circumference = smallest.sum(l*w*h) { |x| x + x }
+  smallest.sum(l*w*h) { |x| x + x }
 end
 
 puts "#{lengths.sum} ft of ribbon"

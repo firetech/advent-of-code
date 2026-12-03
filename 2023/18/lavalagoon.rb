@@ -47,7 +47,6 @@ def fill(instructions)
   #   |x1y2 - y1x2 + x2y3 - y2x3 + ... + xny1 - ynx1| / 2
   # Perimeter is just pythagoras, but since all of our lines are horizontal or
   # vertical, we can simplify it.
-  count = vertices.length
   area = 0
   perimeter = 0
   vertices.each_cons(2) do |(x1, y1), (x2, y2)|

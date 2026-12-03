@@ -46,7 +46,6 @@ max_score = 0
   visible = []
   [[-1, 0], [1, 0], [0, -1], [0, 1]].each do |dx, dy|
     x, y = sx, sy
-    view_height = 0
     dir_visible = 0
     begin
       x = x + dx

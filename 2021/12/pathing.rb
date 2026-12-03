@@ -22,7 +22,6 @@ end
 
 print "Traversing..."
 stack = [['start', ['start'], nil]]
-i = 0
 paths = 0 # Part 1
 double_paths = 0 # Part 2
 while not stack.empty?

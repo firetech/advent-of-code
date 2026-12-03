@@ -26,7 +26,7 @@ def create_cups(digits)
     end
     current = cup
   end
-  first_value, first_cup = index.first
+  _first_value, first_cup = index.first
   current.next = first_cup
   return first_cup, index
 end

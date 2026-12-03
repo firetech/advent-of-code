@@ -1,3 +1,4 @@
+require 'set'
 require_relative '../../lib/aoc'
 
 file = ARGV[0] || AOC.input_file()
@@ -34,11 +35,11 @@ end while size < last_size
 xs, ys = positions(time - 1)
 
 # Part 1
-pos = xs.zip(ys)
+pos = Set.new(xs.zip(ys))
 x_min = xs.min
 x_max = xs.max
 ys.min.upto(ys.max) do |y|
-  x_min.upto(xs.max) do |x|
+  x_min.upto(x_max) do |x|
     if pos.include?([x, y])
       print "\u2588"
     else

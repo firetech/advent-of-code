@@ -26,7 +26,6 @@ puts "Highest Y value reached: #{vy_max * (vy_max + 1) / 2}"
 # Part 2
 def simulate(x_vel, y_vel)
   x, y = 0, 0
-  last_x = x
   while x <= @target_x.max and y >= @target_y.min
     x += x_vel
     y += y_vel

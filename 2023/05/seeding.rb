@@ -13,9 +13,7 @@ end
 @maps = []
 maps.each do |map|
   header, *lines = map.split("\n")
-  if header =~ /\A(.+)-to-(.+) map:\z/
-    id = [Regexp.last_match(1), Regexp.last_match(2)]
-  else
+  if header !~ /\A(.+)-to-(.+) map:\z/
     raise "Malformed map header: '#{header}'"
   end
   map = []

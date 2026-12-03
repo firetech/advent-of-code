@@ -49,13 +49,12 @@ end
 
 @paths = {}
 ([@start] + @pmap.keys).each do |base|
-  base_x, base_y = base
   queue = [ base ]
   distance = { base => 0 }
   paths = {}
   while not queue.empty?
     from = queue.shift
-    from_x, from_y, level = from
+    from_x, from_y, _level = from
     [[0, -1], [0, 1], [-1, 0], [1, 0]].each do |delta_x, delta_y|
       x = from_x + delta_x
       y = from_y + delta_y

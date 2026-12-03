@@ -19,7 +19,6 @@ end
 @max_depth = @scanners.keys.max
 
 # Part 1
-depth = 0
 severity = 0
 @scanners.each do |depth, range|
   if depth % ((range - 1)*2) == 0
