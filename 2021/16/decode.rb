@@ -1,6 +1,6 @@
 require_relative '../../lib/aoc'
 
-input = File.read(ARGV[0] || AOC.input_file()).strip
+input = ARGV[0] || AOC.input()
 #input = 'D2FE28'
 #input = '38006F45291200'
 #input = 'EE00D40C823060'
@@ -10,7 +10,7 @@ input = File.read(ARGV[0] || AOC.input_file()).strip
 @bit_str = ''
 input.each_char do |c|
   case c
-  when /\A[0-9A-Z]\z/
+  when /\A[0-9A-F]\z/
     @bit_str << '%04b' % c.to_i(16)
   else
     raise "Malformed char: '#{c}'"
@@ -75,7 +75,7 @@ def read_packet(str, offset = 0)
   return value, offset
 end
 
-value, offset = read_packet(@bit_str)
+value, _offset = read_packet(@bit_str)
 
 # Part 1
 puts "Sum of packet versions: #{@version_sum}"
