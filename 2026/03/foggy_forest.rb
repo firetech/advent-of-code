@@ -11,40 +11,29 @@ file = ARGV[0] || AOC.input_file()
 @height = 0
 File.read(file).rstrip.split("\n").each_with_index do |line, y|
   @height = y + 1 if y >= @height
-  line.chars.each_with_index do |char, x|
+  line.each_char.with_index do |char, x|
     @width = x + 1 if x >= @width
     @map[[x, y]] = true if char == '#'
   end
 end
 
-# Part 1
-@squares1 = 0
-@map.each_key do |(x, y)|
-  delta = 1
-  while x + delta < @width and y + delta < @height
-    if @map[[x + delta, y]] and @map[[x, y + delta]] and @map[[x + delta, y + delta]]
-      @squares1 += 1
+@squares1 = 0 # Part 1
+@squares2 = 0 # Part 2
+@map.each_key do |(x1, y1)| # Top left corner
+  @map.each_key do |(x2, y2)| # Top right corner
+    next if x1 >= x2 or y1 > y2
+    dx = x2 - x1
+    dy = y2 - y1
+    if @map[[x1 - dy, y1 + dx]] and # Bottom left corner
+        @map[[x2 - dy, y2 + dx]] # Bottom right corner
+      @squares1 += 1 if dy == 0
+      @squares2 += 1
     end
-    delta += 1
   end
 end
+
+# Part 1
 puts "Number of squares: #{@squares1}"
 
 # Part 2
-@squares2 = 0
-@map.each_key do |(x, y)|
-  dx = 1
-  while x + dx < @width
-    dy = 0
-    while y + dy < @height
-      if @map[[x + dx, y + dy]] and
-          @map[[x + dx - dy, y + dy + dx]] and
-          @map[[x - dy, y + dx]]
-        @squares2 += 1
-      end
-      dy += 1
-    end
-    dx += 1
-  end
-end
 puts "Number of squares (any rotation): #{@squares2}"
