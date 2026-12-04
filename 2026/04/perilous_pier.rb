@@ -7,35 +7,31 @@ file = ARGV[0] || AOC.input_file()
 input = File.read(file).rstrip.split("\n")
 
 def minimum_length(line)
+  sparse_line = {}
+  line.each_char.with_index do |c, i|
+    sparse_line[i] = c if c != "?"
+  end
   1.upto(line.length) do |s|
-    map = {}
+    map = Array.new(s)
     possible = true
-    line.chars.each_slice(s) do |slice|
-      slice.each_with_index do |c, i|
-        if c != "?"
-          if map[i].nil?
-            map[i] = c
-          elsif map[i] != c
-            possible = false
-            break
-          end
-        end
+    sparse_line.each do |i, c|
+      p = i % s
+      if map[p].nil?
+        map[p] = c
+      elsif map[p] != c
+        possible = false
+        break
       end
     end
-    if possible
-      return s
-    end
+    return s if possible
   end
-  raise "No possible for #{line}"
 end
 
 # Part 1
-@sum1 = 0
-input.each do |line|
-  @sum1 += minimum_length(line)
+min_sum = input.sum do |line|
+  minimum_length(line)
 end
-
-puts "Minimum sum of barcode lengths: #{@sum1}"
+puts "Minimum sum of barcode lengths: #{min_sum}"
 
 # Part 2
 puts "Minimum length for full barcode: #{minimum_length(input.join)}"
