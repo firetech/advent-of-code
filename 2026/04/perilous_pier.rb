@@ -2,6 +2,7 @@ require_relative '../../lib/aoc'
 
 file = ARGV[0] || AOC.input_file()
 #file = 'example1'
+#file = 'example2'
 
 input = File.read(file).rstrip.split("\n")
 
