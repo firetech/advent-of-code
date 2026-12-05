@@ -44,32 +44,34 @@ def push_button(btn, num)
 end
 
 # Part 1
-@reachable1 = Set[0]
-queue = @buttons.map { |btn| [btn, 0, 1] }
-until queue.empty?
-  btn, num, depth = queue.shift
-  new_num = push_button(btn, num)
-  next if @reachable1.include?(new_num)
-  @reachable1 << new_num
-  if depth < 3
-    @buttons.each do |next_btn|
-      queue << [next_btn, new_num, depth + 1]
+@reachable = Set[0]
+queue1 = [[0, 3]]
+queue2 = []  # Forward to part 2
+until queue1.empty?
+  num, left = queue1.shift
+  new_left = left - 1
+  @buttons.each do |btn|
+    new_num = push_button(btn, num)
+    next if @reachable.include?(new_num)
+    @reachable << new_num
+    if new_left > 0
+      queue1 << [new_num, new_left]
+    else
+      queue2 << new_num
     end
   end
 end
-puts "Sum of reachable numbers in three steps: #{@reachable1.sum}"
+puts "Sum of reachable numbers in three steps: #{@reachable.sum}"
 
 # Part 2
-@reachable2 = Set[0]
-queue = [0]
-until queue.empty?
-  num = queue.shift
+until queue2.empty?
+  num = queue2.shift
   @buttons.each do |next_btn|
     new_num = push_button(next_btn, num)
-    next if new_num.digits.length > 4
-    next if @reachable2.include?(new_num)
-    @reachable2 << new_num
-    queue << new_num
+    next if @reachable.include?(new_num)
+    next if new_num.to_s.length > 4
+    @reachable << new_num
+    queue2 << new_num
   end
 end
-puts "Sum of reachable numbers (max 4 digits): #{@reachable2.sum}"
+puts "Sum of reachable numbers (max 4 digits): #{@reachable.sum}"
