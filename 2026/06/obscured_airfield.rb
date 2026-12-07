@@ -1,4 +1,3 @@
-require 'set'
 require_relative '../../lib/aoc'
 
 file = ARGV[0] || AOC.input_file(); p2_goal = [[47,30], [29,59], [56,35], 2026]
