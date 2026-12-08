@@ -17,11 +17,23 @@ File.read(file).rstrip.split("\n").each do |line|
 end
 raise "Missing data" if @seed.nil? or @start.nil? or @length.nil?
 
-# Part 1
-iter = 1
-until @seed.length >= @start + @length
-  @seed << @seed[iter-1, iter].reverse
-  iter += 1
+def get_password(offset = 0)
+  pw = ''
+  seed_length = @seed.length
+  start = @start + offset
+  (start...(start + @length)).each do |pos|
+    while pos > seed_length
+      left = pos - seed_length
+      step = Math.sqrt(2 * left).round
+      pos = step * (step + 3) / 2 - left
+    end
+    pw << @seed[pos - 1]
+  end
+  return pw
 end
-puts "Password: #{@seed[@start-1, @length]}"
 
+# Part 1
+puts "Password: #{get_password}"
+
+# Part 2
+puts "Password: #{get_password(100000000000000)}"
