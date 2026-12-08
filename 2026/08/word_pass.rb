@@ -36,4 +36,4 @@ end
 puts "Password: #{get_password}"
 
 # Part 2
-puts "Password: #{get_password(100000000000000)}"
+puts "Password (new start): #{get_password(100000000000000)}"
