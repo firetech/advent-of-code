@@ -9,10 +9,19 @@ file = ARGV[0] || AOC.input_file()
 @width = @map.first.length
 @height = @map.length
 
+# This works for negative coordinates, BUT ONLY if they're only ever used as
+# delta values.
+# I.e.
+#   to_pos(3, 4) + to_pos(-2, -3) == to_pos(1, 1)
+# but
+#   from_pos(to_pos(-2, -3)) != [-2, -3]
 @y_bits = Math.log2(@height-1).floor + 1
 @y_mask = (1 << @y_bits) - 1
 def to_pos(x, y)
   return (x << @y_bits) + y
+end
+def from_pos(pos)
+  return pos >> @y_bits, pos & @y_mask
 end
 
 UP = to_pos(0, -1)
@@ -36,7 +45,7 @@ ALL_DIRS = [UP, LEFT, RIGHT, DOWN].sort
     when '#'
       # do nothing
     when '.'
-      dirs = ALL_DIRS.clone
+      dirs = ALL_DIRS
     when '|'
       dirs = UP_DOWN
     when '-'
@@ -72,7 +81,8 @@ def deduce(full = false)
       num_conns = conns.length
       next if conns_locked?(num_conns)
       conns.filter! do |npos|
-        if not (@connections[npos] || []).include?(pos)
+        nconns = @connections[npos]
+        if nconns.nil? or not nconns.include?(pos)
           changed = true
           num_conns -= 1
           false
@@ -111,33 +121,28 @@ def deduce(full = false)
   end while changed
 end
 
-def cost_of(pos)
-  connections = @connections[pos]
-  return 0 if connections.nil? or connections.count != 2
-
-  case connections.map { |c| c - pos }
-  when UP_DOWN
-    return 2  # |
-  when LEFT_RIGHT
-    return 3  # -
-  when DOWN_RIGHT
-    return 5  # F
-  when DOWN_LEFT
-    return 7  # 7
-  when UP_RIGHT
-    return 11  # L
-  when UP_LEFT
-    return 13  # J
-  end
-end
-
 def print_time
   print_time = 0
-  0.upto(@height-1).each do |y|
-    0.upto(@width-1).each do |x|
-      pos = to_pos(x, y)
-      print_time += cost_of(pos) * (1 + y + x*1000)
-    end
+  @connections.each do |pos, conns|
+    next if conns.count != 2
+
+    x, y = from_pos(pos)
+    cost =
+      case conns.map { |c| c - pos }
+      when UP_DOWN
+        2  # |
+      when LEFT_RIGHT
+        3  # -
+      when DOWN_RIGHT
+        5  # F
+      when DOWN_LEFT
+        7  # 7
+      when UP_RIGHT
+        11  # L
+      when UP_LEFT
+        13  # J
+      end
+    print_time += cost * (1 + y + x*1000)
   end
   return print_time
 end
