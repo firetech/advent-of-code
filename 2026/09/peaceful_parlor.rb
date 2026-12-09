@@ -1,4 +1,3 @@
-require 'set'
 require_relative '../../lib/aoc'
 
 file = ARGV[0] || AOC.input_file()
@@ -6,88 +5,65 @@ file = ARGV[0] || AOC.input_file()
 #file = 'example2'
 #file = 'example3'
 
-COST = {
-  '|' => 2,
-  '-' => 3,
-  'F' => 5,
-  '7' => 7,
-  'L' => 11,
-  'J' => 13,
-}
-COST.default = 0
-
 @map = File.read(file).rstrip.split("\n").map(&:chars)
 @width = @map.first.length
 @height = @map.length
+
+@y_bits = Math.log2(@height-1).floor + 1
+@y_mask = (1 << @y_bits) - 1
+def to_pos(x, y)
+  return (x << @y_bits) + y
+end
+
+UP = to_pos(0, -1)
+LEFT = to_pos(-1, 0)
+RIGHT = to_pos(1, 0)
+DOWN = to_pos(0, 1)
+
 @connections = {}
 @map.each_with_index do |line, y|
   line.each_with_index do |char, x|
-    pos = [x, y]
+    pos = to_pos(x, y)
     case char
     when '#'
       # do nothing
     when '.'
-      @connections[pos] = Set[[x, y-1], [x-1, y], [x+1, y], [x, y+1]]
+      @connections[pos] = { pos+UP => true, pos+LEFT => true, pos+RIGHT => true, pos+DOWN => true }
     when '|'
-      @connections[pos] = Set[[x, y-1], [x, y+1]]
+      @connections[pos] = { pos+UP => true, pos+DOWN => true }
     when '-'
-      @connections[pos] = Set[[x-1, y], [x+1, y]]
+      @connections[pos] = { pos+LEFT => true, pos+RIGHT => true }
     when 'F'
-      @connections[pos] = Set[[x, y+1], [x+1, y]]
+      @connections[pos] = { pos+DOWN => true, pos+RIGHT => true }
     when '7'
-      @connections[pos] = Set[[x, y+1], [x-1, y]]
+      @connections[pos] = { pos+DOWN => true, pos+LEFT => true }
     when 'L'
-      @connections[pos] = Set[[x, y-1], [x+1, y]]
+      @connections[pos] = { pos+UP => true, pos+RIGHT => true }
     when 'J'
-      @connections[pos] = Set[[x, y-1], [x-1, y]]
+      @connections[pos] = { pos+UP => true, pos+LEFT => true }
     else
       raise "Unknown map char: '#{char}'"
     end
   end
 end
 
-def to_char(x, y, connections)
-  if connections.nil?
-    return '#'
-  elsif connections == Set[[x, y-1], [x, y+1]]
-    return '|'
-  elsif connections == Set[[x-1, y], [x+1, y]]
-    return '-'
-  elsif connections == Set[[x, y+1], [x+1, y]]
-    return 'F'
-  elsif connections == Set[[x, y+1], [x-1, y]]
-    return '7'
-  elsif connections == Set[[x, y-1], [x+1, y]]
-    return 'L'
-  elsif connections == Set[[x, y-1], [x-1, y]]
-    return 'J'
-  else
-    return '.'
-  end
-end
-
-# Part 1
 def deduce(full = false)
   begin
     changed = false
     @connections.each_key do |pos|
       conns = @connections[pos]
-      conns.filter! do |npos|
-        if @connections.has_key?(npos) and @connections[npos].include?(pos)
-          true
-        else
+      conns.each_key do |npos|
+        if not @connections.has_key?(npos) or not @connections[npos].include?(pos)
+          conns.delete(npos)
           changed = true
-          false
         end
       end
-      locked_conns = conns.filter { |c| @connections[c].count == 2 }.to_set
+      locked_conns = conns.keys.filter { |c| @connections[c].count == 2 }.to_set
       if locked_conns.count == 2
-        conns.filter! do |npos|
-          if locked_conns.include?(npos)
-            true
-          else
+        conns.each_key do |npos|
+          if not locked_conns.include?(npos)
+            conns.delete(npos)
             changed = true
-            false
           end
         end
       end
@@ -100,7 +76,7 @@ def deduce(full = false)
         while @connections[next_pos].count == 2
           prev_pos = current_pos
           current_pos = next_pos
-          next_pos = @connections[current_pos].find { |p| p != prev_pos }
+          next_pos = @connections[current_pos].keys.find { |p| p != prev_pos }
           count += 1
         end
         if count < @connections.count and conns.include?(next_pos)
@@ -112,11 +88,32 @@ def deduce(full = false)
   end while changed
 end
 
+def cost_of(pos)
+  connections = @connections[pos]
+  return 0 if connections.nil? or connections.count != 2
+
+  case connections.keys.map { |c| c - pos }.sort
+  when [UP, DOWN]
+    return 2  # |
+  when [LEFT, RIGHT]
+    return 3  # -
+  when [DOWN, RIGHT]
+    return 5  # F
+  when [LEFT, DOWN]
+    return 7  # 7
+  when [UP, RIGHT]
+    return 11  # L
+  when [LEFT, UP]
+    return 13  # J
+  end
+end
+
 def print_time
   print_time = 0
   0.upto(@height-1).each do |y|
     0.upto(@width-1).each do |x|
-      print_time += COST[to_char(x, y, @connections[[x,y]])] * (1 + y + x*1000)
+      pos = to_pos(x, y)
+      print_time += cost_of(pos) * (1 + y + x*1000)
     end
   end
   return print_time
