@@ -100,12 +100,15 @@ print "Broadcasting..."
 @robots.each_with_index do |region_robots, r|
   region_map = @map[r]
   region_dist = @dist_to_shelter[r]
+  start_hash = region_robots.hash
+  robots = { start_hash => region_robots }
   queue = PriorityQueue.new
-  queue.push([region_robots, 0], 0)
+  queue.push([start_hash, 0], 0)
   cost = Hash.new(Float::INFINITY)
-  cost[region_robots] = region_robots.map { |start| region_dist[start] }.max
+  cost[start_hash] = region_robots.map { |start| region_dist[start] }.max
   until queue.empty?
-    current, steps = queue.pop
+    current_hash, steps = queue.pop
+    current = robots[current_hash]
 
     if current.all? { |pos| region_dist[pos] == 0 }
       @steps_broadcast << steps
@@ -114,21 +117,17 @@ print "Broadcasting..."
 
     nsteps = steps + 1
     NEIGHBOURS.each do |dpos|
-      change = false
       ncurrent = current.map do |pos|
         npos = pos + dpos
-        if region_map[npos].nil?
-          pos
-        else
-          change = true
-          npos
-        end
+        (region_map[npos].nil? ? pos : npos)
       end
-      next unless change
+      ncurrent_hash = ncurrent.hash
+      next if ncurrent_hash == current_hash
       ncost = nsteps + ncurrent.map { |pos| region_dist[pos] }.max
-      next if cost[ncurrent] < ncost
-      cost[ncurrent] = ncost
-      queue.push([ncurrent, nsteps], ncost)
+      next if cost[ncurrent_hash] < ncost
+      robots[ncurrent_hash] = ncurrent
+      cost[ncurrent_hash] = ncost
+      queue.push([ncurrent_hash, nsteps], ncost)
     end
   end
   print "#{((r+1)*100.0/@robots.length).round}%..."
