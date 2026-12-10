@@ -124,7 +124,7 @@ print "Broadcasting..."
       ncurrent_hash = ncurrent.hash
       next if ncurrent_hash == current_hash
       ncost = nsteps + ncurrent.map { |pos| region_dist[pos] }.max
-      next if cost[ncurrent_hash] < ncost
+      next if cost[ncurrent_hash] <= ncost
       robots[ncurrent_hash] = ncurrent
       cost[ncurrent_hash] = ncost
       queue.push([ncurrent_hash, nsteps], ncost)
