@@ -5,27 +5,59 @@ require_relative '../../lib/priority_queue'
 file = ARGV[0] || AOC.input_file()
 #file = 'example1'
 
-@map = File.read(file).rstrip.split("\n\n").map { |r| r.split("\n").map(&:chars) }
+input = File.read(file).rstrip.split("\n\n").map { |r| r.split("\n").map(&:chars) }
+@max_height = input.map(&:length).max
+
+# This works for negative coordinates, BUT ONLY if they're only ever used as
+# delta values.
+# I.e.
+#   to_pos(3, 4) + to_pos(-2, -3) == to_pos(1, 1)
+# but
+#   from_pos(to_pos(-2, -3)) != [-2, -3]
+@y_bits = Math.log2(@max_height-1).floor + 1
+def to_pos(x, y)
+  return (x << @y_bits) + y
+end
+#@y_mask = (1 << @y_bits) - 1
+#def from_pos(pos)
+#  return pos >> @y_bits, pos & @y_mask
+#end
+
+ROBOT = 1
+SHELTER = 2
+FREE = 3
+MAP_MAP = {
+  '@' => ROBOT,
+  'S' => SHELTER,
+  '.' => FREE,
+}
+
+@map = []
 @robots = []
 @shelters = []
-@map.each do |region|
+input.each do |region|
+  region_map = {}
   region_robots = []
   region_shelters = []
   region.each_with_index do |line, y|
     line.each_with_index do |char, x|
-      region_robots << [x, y] if char == '@'
-      region_shelters << [x, y] if char == 'S'
+      pos = to_pos(x, y)
+      region_map[pos] = MAP_MAP[char] unless char == '#'
+      region_robots << pos if char == '@'
+      region_shelters << pos if char == 'S'
     end
   end
+  @map << region_map
   @robots << region_robots
   @shelters << region_shelters
 end
 
+
 NEIGHBOURS = [
-  [ 1,  0],  # Right
-  [ 0,  1],  # Down
-  [-1,  0],  # Left
-  [ 0, -1],  # Up
+  to_pos( 1,  0),  # Right
+  to_pos( 0,  1),  # Down
+  to_pos(-1,  0),  # Left
+  to_pos( 0, -1),  # Up
 ]
 
 # Part 1
@@ -33,6 +65,7 @@ NEIGHBOURS = [
 @dist_to_shelter = []
 # Do part 1 in reverse (shelters to robots) to prepare for part 2
 @shelters.each_with_index do |region_shelters, r|
+  region_map = @map[r]
   region_steps = 0
   region_dist = Hash.new(Float::INFINITY)
   region_shelters.each do |start|
@@ -40,18 +73,15 @@ NEIGHBOURS = [
     region_dist[start] = 0
     until queue.empty?
       pos, steps = queue.shift
-      x, y = pos
 
-      if @map[r][y][x] == '@'
+      if region_map[pos] == ROBOT
         region_steps += steps
       end
 
       nsteps = steps + 1
-      NEIGHBOURS.each do |dx, dy|
-        nx = x + dx
-        ny = y + dy
-        next if @map[r][ny][nx] == '#'
-        npos = [nx, ny]
+      NEIGHBOURS.each do |dpos|
+        npos = pos + dpos
+        next if region_map[npos].nil?
         next if region_dist.has_key?(npos)
         region_dist[npos] = nsteps
         queue << [npos, nsteps]
@@ -68,6 +98,7 @@ puts "Product of instructions to shelter per region: #{@steps_individual.inject(
 print "Broadcasting..."
 @steps_broadcast = []
 @robots.each_with_index do |region_robots, r|
+  region_map = @map[r]
   region_dist = @dist_to_shelter[r]
   queue = PriorityQueue.new
   queue.push([region_robots, 0], 0)
@@ -82,24 +113,22 @@ print "Broadcasting..."
     end
 
     nsteps = steps + 1
-    NEIGHBOURS.each do |dx, dy|
+    NEIGHBOURS.each do |dpos|
       change = false
-      npos = []
-      current.each do |x, y|
-        nx = x + dx
-        ny = y + dy
-        if @map[r][ny][nx] == '#'
-          npos << [x, y]
+      ncurrent = current.map do |pos|
+        npos = pos + dpos
+        if region_map[npos].nil?
+          pos
         else
           change = true
-          npos << [nx, ny]
+          npos
         end
       end
       next unless change
-      ncost = nsteps + npos.map { |pos| region_dist[pos] }.max
-      next if cost[npos] < ncost
-      cost[npos] = ncost
-      queue.push([npos, nsteps], ncost)
+      ncost = nsteps + ncurrent.map { |pos| region_dist[pos] }.max
+      next if cost[ncurrent] < ncost
+      cost[ncurrent] = ncost
+      queue.push([ncurrent, nsteps], ncost)
     end
   end
   print "#{((r+1)*100.0/@robots.length).round}%..."
