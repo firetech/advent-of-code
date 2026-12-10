@@ -3,7 +3,7 @@ require_relative '../../lib/aoc'
 require_relative '../../lib/priority_queue'
 
 file = ARGV[0] || AOC.input_file()
-file = 'example1'
+#file = 'example1'
 
 @map = File.read(file).rstrip.split("\n\n").map { |r| r.split("\n").map(&:chars) }
 @robots = []
