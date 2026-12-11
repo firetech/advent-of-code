@@ -52,12 +52,11 @@ def merge(ranges)
   return merged
 end
 
-INFINITY = 10**25
 ranges = [[2026, 2026]]
 # Work backwards, finding all ranges that give the desired output.
 @instructions.reverse_each do |op, val, test, test_val|
-  low_bound = -INFINITY
-  high_bound = INFINITY
+  low_bound = -Float::INFINITY
+  high_bound = Float::INFINITY
   case test
   when :<
     high_bound = test_val - 1
