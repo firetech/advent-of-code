@@ -1,4 +1,3 @@
-require 'set'
 require_relative '../../lib/aoc'
 require_relative '../../lib/priority_queue'
 
@@ -14,7 +13,7 @@ input = File.read(file).rstrip.split("\n\n").map { |r| r.split("\n").map(&:chars
 #   to_pos(3, 4) + to_pos(-2, -3) == to_pos(1, 1)
 # but
 #   from_pos(to_pos(-2, -3)) != [-2, -3]
-@y_bits = Math.log2(@max_height-1).floor + 1
+@y_bits = Math.log2(@max_height).floor + 1
 def to_pos(x, y)
   return (x << @y_bits) + y
 end
@@ -63,33 +62,40 @@ NEIGHBOURS = [
 # Part 1
 @steps_individual = []
 @dist_to_shelter = []
+@moves = []
 # Do part 1 in reverse (shelters to robots) to prepare for part 2
 @shelters.each_with_index do |region_shelters, r|
   region_map = @map[r]
+  region_moves = []
   region_steps = 0
-  region_dist = Hash.new(Float::INFINITY)
+  region_dist = []
+  queue = []
   region_shelters.each do |start|
-    queue = [[start, 0]]
+    queue << [start, 0]
     region_dist[start] = 0
-    until queue.empty?
-      pos, steps = queue.shift
+  end
+  until queue.empty?
+    pos, steps = queue.shift
 
-      if region_map[pos] == ROBOT
-        region_steps += steps
-      end
-
-      nsteps = steps + 1
-      NEIGHBOURS.each do |dpos|
-        npos = pos + dpos
-        next if region_map[npos].nil?
-        next if region_dist.has_key?(npos)
-        region_dist[npos] = nsteps
-        queue << [npos, nsteps]
-      end
+    if region_map[pos] == ROBOT
+      region_steps += steps
     end
+
+    nsteps = steps + 1
+    this_moves = Hash.new(pos)
+    NEIGHBOURS.each do |dpos|
+      npos = pos + dpos
+      next if region_map[npos].nil?
+      this_moves[dpos] = npos
+      next unless region_dist[npos].nil?
+      region_dist[npos] = nsteps
+      queue << [npos, nsteps]
+    end
+    region_moves[pos] = this_moves
   end
   @steps_individual << region_steps
   @dist_to_shelter << region_dist
+  @moves << region_moves
 end
 
 puts "Product of instructions to shelter per region: #{@steps_individual.inject(&:*)}"
@@ -98,8 +104,8 @@ puts "Product of instructions to shelter per region: #{@steps_individual.inject(
 print "Broadcasting..."
 @steps_broadcast = []
 @robots.each_with_index do |region_robots, r|
-  region_map = @map[r]
   region_dist = @dist_to_shelter[r]
+  region_moves = @moves[r]
   start_hash = region_robots.hash
   robots = { start_hash => region_robots }
   queue = PriorityQueue.new
@@ -117,13 +123,17 @@ print "Broadcasting..."
 
     nsteps = steps + 1
     NEIGHBOURS.each do |dpos|
-      ncurrent = current.map do |pos|
-        npos = pos + dpos
-        (region_map[npos].nil? ? pos : npos)
+      ncurrent = []
+      max_dist = 0
+      current.each do |pos|
+        npos = region_moves[pos][dpos]
+        ncurrent << npos
+        ndist = region_dist[npos]
+        max_dist = ndist if ndist > max_dist
       end
       ncurrent_hash = ncurrent.hash
       next if ncurrent_hash == current_hash
-      ncost = nsteps + ncurrent.map { |pos| region_dist[pos] }.max
+      ncost = nsteps + max_dist
       next if cost[ncurrent_hash] <= ncost
       robots[ncurrent_hash] = ncurrent
       cost[ncurrent_hash] = ncost
