@@ -15,7 +15,7 @@ file = ARGV[0] || AOC.input_file()
 #   to_pos(3, 4) + to_pos(-2, -3) == to_pos(1, 1)
 # but
 #   from_pos(to_pos(-2, -3)) != [-2, -3]
-@y_bits = Math.log2(@height-1).floor + 1
+@y_bits = Math.log2(@height).floor + 1
 @y_mask = (1 << @y_bits) - 1
 def to_pos(x, y)
   return (x << @y_bits) + y
@@ -106,7 +106,7 @@ def deduce(full = false)
           next_pos = @connections[current_pos].find { |p| p != prev_pos }
           count += 1
         end
-        if count < @connections.count
+        if count < @connections.size
           conns.filter! do |npos|
             if npos == next_pos
               changed = true
@@ -124,7 +124,7 @@ end
 def print_time
   print_time = 0
   @connections.each do |pos, conns|
-    next if conns.count != 2
+    next if conns.length != 2
 
     x, y = from_pos(pos)
     cost =
