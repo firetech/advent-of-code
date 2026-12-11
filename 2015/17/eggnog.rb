@@ -27,9 +27,9 @@ def pour(containers, remaining, included = [])
 end
 
 combinations = pour(@containers, AMOUNT)
-puts "#{combinations.count} ways to fill."
+puts "#{combinations.length} ways to fill."
 
 #part 2
-min_containers = combinations.map(&:count).min
-min_combinations = combinations.select { |containers| containers.count == min_containers }
-puts "#{min_combinations.count} ways to fill with #{min_containers} containers"
+min_containers = combinations.map(&:length).min
+min_combinations = combinations.select { |containers| containers.length == min_containers }
+puts "#{min_combinations.length} ways to fill with #{min_containers} containers"

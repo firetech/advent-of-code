@@ -84,7 +84,7 @@ end
 @game.run
 handle_output
 
-puts "#{@blocks.count} blocks found on screen"
+puts "#{@blocks.size} blocks found on screen"
 
 # part 2
 if @graphics

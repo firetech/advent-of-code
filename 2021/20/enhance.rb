@@ -61,6 +61,6 @@ void = false
   image, void = enhance(image, void)
   if ITERATIONS.include?(steps)
     raise "Infinite lit pixels" if void
-    puts "Lit pixels after #{steps} iterations: #{image.count}"
+    puts "Lit pixels after #{steps} iterations: #{image.size}"
   end
 end

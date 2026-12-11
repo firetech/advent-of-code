@@ -47,7 +47,7 @@ def active_cubes(input, dimensions, cycles = 6)
     stop = Time.now
     time = stop - start
     total += time
-    puts "* Cycle #{c + 1}: #{state.count} active cubes, #{time.round(2)}s"
+    puts "* Cycle #{c + 1}: #{state.size} active cubes, #{time.round(2)}s"
   end
   puts "(Total: #{total.round(2)}s)"
 end

@@ -46,7 +46,7 @@ dots = @dots
   else
     raise "Malformed line: '#{line}'"
   end
-  puts "Dots after first fold: #{dots.count}" if i == 0
+  puts "Dots after first fold: #{dots.size}" if i == 0
 end
 
 0.upto(max_y) do |y|

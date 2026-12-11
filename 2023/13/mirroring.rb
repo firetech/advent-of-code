@@ -8,7 +8,7 @@ file = ARGV[0] || AOC.input_file()
 end
 
 def find_fold(lines, expected_diff = 0)
-  1.upto(lines.count - 1) do |i|
+  1.upto(lines.length - 1) do |i|
     before, after = lines[0...i], lines[i..-1]
     len = [after.length, before.length].min
     diffs = 0

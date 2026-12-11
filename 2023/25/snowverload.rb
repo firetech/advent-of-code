@@ -24,7 +24,7 @@ end
 
 @to_index = @neighbours.each_key.with_index.to_h
 @from_index = @to_index.invert
-@bits = Math.log2(@neighbours.count).ceil
+@bits = Math.log2(@neighbours.size).ceil
 @mask = (1 << @bits) - 1
 def to_key(a, b)
   a, b = b, a if b < a
@@ -74,7 +74,7 @@ begin
     @neighbours.each_key do |from|
       input << [from, splits]
     end
-    @neighbours.count.times do
+    @neighbours.size.times do
       output.pop.each do |edge|
         betweenness[edge] += 1
       end

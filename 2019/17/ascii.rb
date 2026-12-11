@@ -111,7 +111,7 @@ begin
 
   def compress(path, functions = [])
     functions.uniq!
-    if functions.count > 3
+    if functions.length > 3
       return nil
     end
     if path.empty?

@@ -68,7 +68,7 @@ class Robot
 
   public
   def paint_count
-    return @grid.count
+    return @grid.size
   end
 
   public

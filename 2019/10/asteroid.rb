@@ -5,7 +5,7 @@ input = File.read(ARGV[0] || AOC.input_file()).strip.split("\n")
 
 @map = {}
 @width = input.first.length
-@height = input.count
+@height = input.length
 input.each_with_index do |line, y|
   line.each_char.with_index do |char, x|
     if char == '#'
@@ -47,8 +47,8 @@ end
   @vismap[[x,y]] = visible
 end
 
-@pos, @visible = @vismap.max_by { |pos, visible| visible.count }
-puts "#{@pos.join(',')} can see #{@visible.count} other asteroids"
+@pos, @visible = @vismap.max_by { |pos, visible| visible.length }
+puts "#{@pos.join(',')} can see #{@visible.length} other asteroids"
 
 # part 2
 def angle_between(x1,y1,x2,y2)

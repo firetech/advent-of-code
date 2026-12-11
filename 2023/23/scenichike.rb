@@ -60,7 +60,7 @@ end
   # Replace corridors with single graph edge
   paths.keys.each do |pos|
     my_paths = paths[pos]
-    next if my_paths.count != 2
+    next if my_paths.size != 2
     a, b = my_paths.keys
     paths[a][b] = paths[a].delete(pos) + my_paths[b]
     paths[b][a] = paths[b].delete(pos) + my_paths[a]

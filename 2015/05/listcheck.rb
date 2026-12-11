@@ -16,7 +16,7 @@ def is_nice(str)
   return true
 end
 
-puts "#{input.select { |str| is_nice(str) }.count} nice strings"
+puts "#{input.select { |str| is_nice(str) }.length} nice strings"
 
 #part 2
 def is_nice2(str)
@@ -29,5 +29,5 @@ def is_nice2(str)
   return true
 end
 
-puts "#{input.select { |str| is_nice2(str) }.count} nice strings (v2)"
+puts "#{input.select { |str| is_nice2(str) }.length} nice strings (v2)"
 

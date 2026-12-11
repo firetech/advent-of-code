@@ -86,7 +86,7 @@ while inside
     @normal_path << to_state(npos, dir)
   end
 end
-puts "#{@first_visit.count} visited positions"
+puts "#{@first_visit.size} visited positions"
 
 # Part 2
 # Make a lookup table for index in @normal_path. Slightly faster than copying a

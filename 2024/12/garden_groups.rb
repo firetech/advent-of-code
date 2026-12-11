@@ -81,7 +81,7 @@ perimeter_cost = 0 # Part 1
 side_cost = 0 # Part 2
 @areas.each_value do |plots|
   # Find boundaries (perimeters)
-  area = plots.count
+  area = plots.size
   boundaries = []
   ALL_DIRS.each do |dpos|
     dir_boundaries = Set[]
@@ -94,7 +94,7 @@ side_cost = 0 # Part 2
   end
 
   # Part 1
-  perimeters = boundaries.map(&:count).sum
+  perimeters = boundaries.map(&:length).sum
   perimeter_cost += area * perimeters
 
   # Part 2
@@ -111,7 +111,7 @@ side_cost = 0 # Part 2
       while list.delete?(npos -= dpos); end
     end
   end
-  sides = boundaries.map(&:count).sum
+  sides = boundaries.map(&:length).sum
   side_cost += area * sides
 end
 

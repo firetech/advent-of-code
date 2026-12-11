@@ -20,7 +20,7 @@ while not list.empty?
   list.each do |body|
     orbiters = @orbiters[body]
     if not orbiters.nil?
-      count += orbiters.count * level
+      count += orbiters.length * level
       next_list += orbiters
     end
   end

@@ -7,7 +7,7 @@ file = ARGV[0] || AOC.input_file()
 #file = 'example2'
 
 map_lines = File.read(file).rstrip.split("\n")
-MAP_HEIGHT = map_lines.count
+MAP_HEIGHT = map_lines.length
 MAP_WIDTH = map_lines.first.length
 
 # This works for negative coordinates, BUT ONLY if they're only ever used as

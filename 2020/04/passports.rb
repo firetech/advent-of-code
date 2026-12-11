@@ -16,7 +16,7 @@ fields = %w(byr iyr eyr hgt hcl ecl pid)
 valid = input.select do |passport|
   fields.all? { |f| passport.has_key?(f) }
 end
-puts "#{valid.count} valid passports found"
+puts "#{valid.length} valid passports found"
 
 #part 2
 def check_yr(data, min, max)

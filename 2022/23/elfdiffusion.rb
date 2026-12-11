@@ -111,7 +111,7 @@ begin
       min_y = y if y < min_y
       max_y = y if y > max_y
     end
-    free = (max_y - min_y + 1) * (max_x - min_x + 1) - @elves.count
+    free = (max_y - min_y + 1) * (max_x - min_x + 1) - @elves.size
     puts "Empty ground tiles after 10 rounds: #{free}"
   end
 end while moved > 0

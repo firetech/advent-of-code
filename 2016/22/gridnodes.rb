@@ -51,7 +51,7 @@ nodes.to_a.combination(2) do |(a, (_, a_used, a_avail)), (b, (_, b_used, b_avail
     end
   end
 end
-puts "#{viable.count} viable pairs"
+puts "#{viable.size} viable pairs"
 
 ##########
 # Part 2 #

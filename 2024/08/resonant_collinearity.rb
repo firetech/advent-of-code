@@ -29,7 +29,7 @@ end
     @antinodes1 << [antinode_x, antinode_y]
   end
 end
-puts "Number of first antinodes: #{@antinodes1.count}"
+puts "Number of first antinodes: #{@antinodes1.size}"
 
 # Part 2
 @antinodes2 = Set[]
@@ -48,4 +48,4 @@ puts "Number of first antinodes: #{@antinodes1.count}"
     end
   end
 end
-puts "Total number of antinodes: #{@antinodes2.count}"
+puts "Total number of antinodes: #{@antinodes2.size}"

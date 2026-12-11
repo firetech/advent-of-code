@@ -12,7 +12,7 @@ def parse_maze
   @maze.each_with_index do |line, y|
     line.each_char.with_index do |tile, x|
       if tile == '@'
-        @start["@#{@start.count}"] = [x, y]
+        @start["@#{@start.size}"] = [x, y]
       elsif tile =~ /\A[[:lower:]]\z/
         @key_pos[tile] = [x, y]
       end

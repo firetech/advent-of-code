@@ -69,7 +69,7 @@ largest3 = @circuits.values.map(&:length).sort.last(3)
 puts "Product of the largest 3 circuit sizes: #{largest3.inject(:*)}"
 
 # Part 2
-while @circuits.count > 1
+while @circuits.size > 1
   x1, x2 = connect
 end
 puts "Product of last X coordinates: #{x1*x2}"

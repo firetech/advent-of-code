@@ -93,7 +93,7 @@ def rec_neigbours(x, y, grid, cols, rows, sub_grid, super_grid)
       neighbours += 1 if grid[ny][nx]
     end
     unless rec_coords.nil?
-      neighbours += rec_coords.select { |rx, ry| rec_grid[ry][rx] }.count
+      neighbours += rec_coords.select { |rx, ry| rec_grid[ry][rx] }.length
     end
   end
   return neighbours

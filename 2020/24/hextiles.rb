@@ -72,4 +72,4 @@ part2_days.times do
   end
   state = new_state
 end
-puts "#{state.count} black tiles after #{part2_days} days"
+puts "#{state.size} black tiles after #{part2_days} days"

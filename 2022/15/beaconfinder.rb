@@ -74,7 +74,7 @@ x_ranges.sort_by(&:first).each do |r|
   end
   merged_ranges << r
 end
-in_range_x = merged_ranges.map { |r| r[1] - r[0] + 1 }.sum - beacons_at_y.count
+in_range_x = merged_ranges.map { |r| r[1] - r[0] + 1 }.sum - beacons_at_y.length
 puts "At y=#{@p1_y}, #{in_range_x} positions can't contain a beacon"
 
 t3 = Time.now

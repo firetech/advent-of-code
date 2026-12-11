@@ -47,7 +47,7 @@ input.each_char do |c|
   grid[pos] = (grid[pos] || 0) + 1
 end
 
-puts "#{grid.count} houses receive at least one present"
+puts "#{grid.size} houses receive at least one present"
 
 
 #part 2
@@ -74,6 +74,6 @@ input.each_char do |c|
   e = (e + 1) % 2
 end
 
-puts "#{grid.count} houses receive at least one present when Robo-Santa is working"
+puts "#{grid.size} houses receive at least one present when Robo-Santa is working"
 
 

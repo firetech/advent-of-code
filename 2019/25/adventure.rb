@@ -146,13 +146,13 @@ begin
   raise "Don't know where to go..." if check_dir.nil?
 
   # Generate a somewhat optimal order of combination sizes
-  val = @items.count / 2
+  val = @items.length / 2
   order = [ val ]
   min = val - 1
   max = val + 1
-  while min >= 1 or max <= @items.count
+  while min >= 1 or max <= @items.length
     order << min if min >= 1
-    order << max if max <= @items.count
+    order << max if max <= @items.length
     min -= 1
     max += 1
   end
