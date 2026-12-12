@@ -136,17 +136,25 @@ RECURSION_LEVEL = 8
 cost = @cost
 stop = nil
 begin
-  input, output, stop = Multicore.run(-@template.size) do |worker_in, worker_out|
-    until (room, cost = worker_in[]).nil?
-      worker_out[[room, recurse(@template[room], cost)]]
+  input, output, stop, nrunners = Multicore.run(-@template.size / 3) do |worker_in, worker_out|
+    until (keys, cost = worker_in[]).nil?
+      runner_cost = {}
+      keys.each do |room|
+        runner_cost[room] = recurse(@template[room], cost)
+      end
+      worker_out[runner_cost]
     end
   end
+  template_slice = (@template.size / nrunners.to_f).ceil
+  template_keys = @template.keys
   RECURSION_LEVEL.times do
-    @template.each_key { |room| input << [room, cost] }
+    template_keys.each_slice(template_slice) do |keys|
+      input << [keys, cost]
+    end
     new_cost = {}
-    @template.size.times do
-      room, room_cost = output.pop
-      new_cost[room] = room_cost
+    (@template.size / template_slice.to_f).ceil.times do
+      runner_cost = output.pop
+      new_cost.merge!(runner_cost)
     end
     cost = new_cost
   end

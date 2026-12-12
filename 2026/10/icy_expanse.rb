@@ -69,7 +69,8 @@ begin
   input, output, stop, nrunners = Multicore.run(-max_runners) do |worker_in, worker_out|
     steps_individual = []  # Part 1
     steps_broadcast = []  # Part 2
-    until (r = worker_in[]).nil?
+    regions = worker_in[]
+    regions.each do |r|
       # Part 1
       region_shelters = @shelters[r]
       region_map = @map[r]
@@ -142,9 +143,9 @@ begin
     end
     worker_out[[steps_individual, steps_broadcast]]
   end
-  @map.each_index { |r| input << r }
-  nrunners.times do
-    input << nil
+  map_slice = (@map.length / nrunners.to_f).ceil
+  (0...@map.length).each_slice(map_slice) { |indexes| input << indexes }
+  (@map.length / map_slice.to_f).ceil.times do
     steps_individual, steps_broadcast = output.pop
     @steps_individual.concat(steps_individual)
     @steps_broadcast.concat(steps_broadcast)
