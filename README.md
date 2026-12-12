@@ -3,6 +3,22 @@ Initial Solutions
 
 Links to the initial versions (i.e. the versions used to generate the submitted answers) of my Advent of Code solutions, for the purposes of local contest audits.
 
+2026
+====
+[Day 1](https://github.com/firetech/advent-of-code/commit/f460c54e0862062fc5eca8156294d8989bece7be)  
+[Day 2](https://github.com/firetech/advent-of-code/commit/e0b959f4acd495294af3f86653e3682140f9aa87)  
+[Day 3](https://github.com/firetech/advent-of-code/commit/2a8025b770e9866153e0f18bb0b37efd49e05722)  
+[Day 4](https://github.com/firetech/advent-of-code/commit/1f5f3de5aec810fb6d145e8c11483fdec1b0fa1f)  
+[Day 5](https://github.com/firetech/advent-of-code/commit/6de13df68f64c73317d226468d978634f3cdddbf)  
+[Day 6](https://github.com/firetech/advent-of-code/commit/f8ab494b92dca948c653a09602cacff166f5adf6)  
+Day 7 [part 1](https://github.com/firetech/advent-of-code/commit/aea610eb37e0bb5768812c88205752dcd1766f11), [part 2](https://github.com/firetech/advent-of-code/commit/3265557d645b6f403f4789dc5ea7b01c103c8b60)  
+Day 8 [part 1](https://github.com/firetech/advent-of-code/commit/0928efa3c0c50e7bc0ddec9872f1f5d43bac4a95), [part 2](https://github.com/firetech/advent-of-code/commit/a117c5e4ed0cb0e9bd222e6d082d648939038fcb)  
+Day 9 [part 1](https://github.com/firetech/advent-of-code/commit/1262e818a064ba58c0399a3e515af91dd42a6f79), [part 2](https://github.com/firetech/advent-of-code/commit/cda0b8171f6cd98aa32cfae5bc909c8aba0a6123)  
+Day 10 [part 1](https://github.com/firetech/advent-of-code/commit/8ef14376acb7a917267bb311ec51335be21446d0), [part 2](https://github.com/firetech/advent-of-code/commit/73f674e4c8283381bdfb960836191a71b8b12387) (Note: mistakenly runs on the example instead of the real input, fixed [here](https://github.com/firetech/advent-of-code/commit/d726dd209bdda5af763adcca4c8843b3b506fdff))  
+Day 11 [part 1](https://github.com/firetech/advent-of-code/commit/888b2354a3832e7b4e55bae6d0843b26895bf889) (Note: mistakenly runs on the example intead of the real input, fixed in part 2), [part 2](https://github.com/firetech/advent-of-code/commit/9a29a7b046befdf6150baf9554b7a648033ddd67)  
+[Day 12](https://github.com/firetech/advent-of-code/commit/f953ae62f9e4c0476e869e0838916d0edd1ae4fd)  
+
+
 2025
 ====
 [Day 1](https://github.com/firetech/advent-of-code/commit/0b53bbe67106dec706094b384ed0402471bdcb8b)  
