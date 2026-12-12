@@ -1,5 +1,6 @@
 require_relative '../../lib/aoc'
 require_relative '../../lib/priority_queue'
+require_relative '../../lib/multicore'
 
 file = ARGV[0] || AOC.input_file()
 #file = 'example1'
@@ -131,15 +132,29 @@ end
 
 RECURSION_LEVEL = 8
 
+# Recurse the rooms to the expected level
 cost = @cost
-RECURSION_LEVEL.times do
-  new_cost = {}
-  @template.each do |room, template|
-    new_cost[room] = recurse(template, cost)
+stop = nil
+begin
+  input, output, stop = Multicore.run(-@template.size) do |worker_in, worker_out|
+    until (room, cost = worker_in[]).nil?
+      worker_out[[room, recurse(@template[room], cost)]]
+    end
   end
-  cost = new_cost
+  RECURSION_LEVEL.times do
+    @template.each_key { |room| input << [room, cost] }
+    new_cost = {}
+    @template.size.times do
+      room, room_cost = output.pop
+      new_cost[room] = room_cost
+    end
+    cost = new_cost
+  end
+ensure
+  stop[] unless stop.nil?
 end
 
+# Find the final step total
 workshop = @template["T"]
 width = workshop.first.length
 height = workshop.length
