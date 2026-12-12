@@ -22,10 +22,10 @@ Links to the initial versions (i.e. the versions used to generate the submitted 
   * [part 2](https://github.com/firetech/advent-of-code/commit/cda0b8171f6cd98aa32cfae5bc909c8aba0a6123)
 * Day 10
   * [part 1](https://github.com/firetech/advent-of-code/commit/8ef14376acb7a917267bb311ec51335be21446d0)
-  * [part 2](https://github.com/firetech/advent-of-code/commit/73f674e4c8283381bdfb960836191a71b8b12387)
+  * [part 2](https://github.com/firetech/advent-of-code/commit/73f674e4c8283381bdfb960836191a71b8b12387)  
     (Note: mistakenly runs on the example instead of the real input, fixed [here](https://github.com/firetech/advent-of-code/commit/d726dd209bdda5af763adcca4c8843b3b506fdff))
 * Day 11
-  * [part 1](https://github.com/firetech/advent-of-code/commit/888b2354a3832e7b4e55bae6d0843b26895bf889)
+  * [part 1](https://github.com/firetech/advent-of-code/commit/888b2354a3832e7b4e55bae6d0843b26895bf889)  
     (Note: mistakenly runs on the example intead of the real input, fixed in part 2)
   * [part 2](https://github.com/firetech/advent-of-code/commit/9a29a7b046befdf6150baf9554b7a648033ddd67)
 * [Day 12](https://github.com/firetech/advent-of-code/commit/f953ae62f9e4c0476e869e0838916d0edd1ae4fd)
@@ -35,7 +35,7 @@ Links to the initial versions (i.e. the versions used to generate the submitted 
 ====
 * [Day 1](https://github.com/firetech/advent-of-code/commit/0b53bbe67106dec706094b384ed0402471bdcb8b)
 * [Day 2](https://github.com/firetech/advent-of-code/commit/3e1dfcdba78774f383bf8ad4f137b9010caa6173)
-* Day 3
+* Day 3  
   (Note: both commits mistakenly say "2025/02" instead of "2025/03". I blame sleep deprivation.)
   * [part 1](https://github.com/firetech/advent-of-code/commit/a07cf1fcea1735d10e57dff2e72d3a0acc0a611b)
   * [part 2](https://github.com/firetech/advent-of-code/commit/f7f286d128514b24ad945e2c5ac2be53ad4742e5)
@@ -116,11 +116,11 @@ Links to the initial versions (i.e. the versions used to generate the submitted 
 * [Day 13](https://github.com/firetech/advent-of-code/tree/359f6ee1d2ce97f7e576ee8fec7bf0e4dc7efc38/2022/13)
 * [Day 14](https://github.com/firetech/advent-of-code/tree/aa2437af78f5a4fe015544a757b52c0b5aa50722/2022/14)
 * [Day 15](https://github.com/firetech/advent-of-code/tree/bad57707b3b4e22791ee71c3264021e040425aef/2022/15)
-* [Day 16](https://github.com/firetech/advent-of-code/tree/7a84602b85a19ad629a546dc750b190f1979d222/2022/16)
+* [Day 16](https://github.com/firetech/advent-of-code/tree/7a84602b85a19ad629a546dc750b190f1979d222/2022/16)  
   (Note: broken by a bad last-minute optimization before committing, fixed [here](https://github.com/firetech/advent-of-code/commit/08b1a238d97f23914871429c5a0644a38cec7fd6))
 * [Day 17](https://github.com/firetech/advent-of-code/tree/e4f1f9f7a4b046f9979ad1ee1e7e80332268c0bd/2022/17)
 * [Day 18](https://github.com/firetech/advent-of-code/tree/518fc9136c5e5a317ec6e468c86c484504446e48/2022/18)
-* Day 19
+* Day 19  
   (Forgot `git push` until after optimization this day...)
   * [part 1](https://github.com/firetech/advent-of-code/tree/f231eb66f0d18bcbb507506646c1d09b16648377/2022/19)
   * [part 2](https://github.com/firetech/advent-of-code/tree/be4865e13939a6cbdcdd007065e4d7a9d9ae4aba/2022/19)
